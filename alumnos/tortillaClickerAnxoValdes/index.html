@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tortilla Española Clicker — Taberna Artesanal</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Cabecera de la taberna -->
+  <header class="tavern-header">
+    <div class="brand">
+      <span class="brand-icon" aria-hidden="true">🍳</span>
+      <div>
+        <h1>Tortilla Española Clicker</h1>
+        <p class="subtitle">Taberna &amp; Cocina Tradicional</p>
+      </div>
+    </div>
+
+    <div class="header-controls">
+      <button id="btn-sound" class="btn-control" type="button" title="Activar o silenciar efectos de sonido">
+        🔊 Sonido
+      </button>
+      <button id="btn-save" class="btn-control" type="button" title="Guardar partida ahora">
+        💾 Guardar
+      </button>
+      <button id="btn-export" class="btn-control" type="button" title="Exportar código de partida">
+        📤 Exportar
+      </button>
+      <button id="btn-import" class="btn-control" type="button" title="Importar código de partida">
+        📥 Importar
+      </button>
+      <button id="btn-reset" class="btn-control btn-danger" type="button" title="Reiniciar todo el progreso">
+        🗑️ Reiniciar
+      </button>
+    </div>
+  </header>
+
+  <!-- Contenedor principal -->
+  <main class="game-layout">
+    <!-- Columna Izquierda / Central: Cocina y Tortilla Interactiva -->
+    <section class="kitchen-stage" aria-label="Zona de cocina">
+      <!-- Banner de Frenesí x5 (oculto por defecto) -->
+      <div id="frenzy-banner" class="frenzy-banner hidden" role="status">
+        <div class="frenzy-text">🔥 ¡FRENESÍ DE TAPAS x5 ACTIVO! (<span id="frenzy-timer">10.0</span>s)</div>
+        <div class="frenzy-bar-track">
+          <div id="frenzy-bar-fill" class="frenzy-bar-fill"></div>
+        </div>
+      </div>
+
+      <!-- Marcadores Principales -->
+      <div class="stats-card">
+        <div class="main-counter-wrap">
+          <span class="counter-label">Tortillas disponibles</span>
+          <div id="tortilla-count" class="main-counter">0</div>
+        </div>
+
+        <div class="sub-counters">
+          <div class="sub-stat">
+            <span class="sub-label">Por segundo (TPS)</span>
+            <strong id="tps-display" class="sub-value">0</strong>
+          </div>
+          <div class="sub-stat">
+            <span class="sub-label">Por clic (TPC)</span>
+            <strong id="tpc-display" class="sub-value">1</strong>
+          </div>
+          <div class="sub-stat">
+            <span class="sub-label">Mult. Receta</span>
+            <strong id="multiplier-badge" class="sub-value badge-mult">x1</strong>
+          </div>
+        </div>
+      </div>
+
+      <!-- Barra de Evolución Visual de la Tortilla -->
+      <div class="evolution-card">
+        <div class="evolution-header">
+          <div>
+            <span id="evo-level-badge" class="evo-badge">Nivel 1</span>
+            <h2 id="evo-title" class="evo-title">Tortilla Española Clásica</h2>
+          </div>
+          <span id="evo-mult-tag" class="evo-mult-tag">Producción x1</span>
+        </div>
+        <p id="evo-desc" class="evo-desc">Huevo campero batido y patata dorada a fuego lento.</p>
+        <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+          <div id="evo-progress-fill" class="progress-fill"></div>
+        </div>
+        <div id="evo-progress-text" class="progress-text">Siguiente receta: 500 tortillas acumuladas</div>
+      </div>
+
+      <!-- Área Interactiva de la Tortilla -->
+      <div class="tortilla-arena" id="tortilla-arena">
+        <!-- Vapor / Aroma para Nivel 2+ -->
+        <div id="aroma-steam" class="aroma-steam hidden" aria-hidden="true">
+          <span></span><span></span><span></span>
+        </div>
+
+        <button id="tortilla-btn" class="tortilla-btn" type="button" aria-label="Cocinar Tortilla Española">
+          <div class="plate-shadow"></div>
+          <div class="ceramic-plate">
+            <!-- SVG de la Tortilla con capas evolutivas -->
+            <svg id="tortilla-svg" viewBox="0 0 320 320" class="tortilla-svg" role="img" aria-label="Tortilla Española">
+              <defs>
+                <radialGradient id="eggBaseGrad" cx="42%" cy="38%" r="60%">
+                  <stop offset="0%" stop-color="#ffd966" />
+                  <stop offset="65%" stop-color="#f4b41a" />
+                  <stop offset="100%" stop-color="#c97a10" />
+                </radialGradient>
+                <radialGradient id="juicyGlossGrad" cx="35%" cy="30%" r="55%">
+                  <stop offset="0%" stop-color="#ffffff" stop-opacity="0.45" />
+                  <stop offset="100%" stop-color="#ffffff" stop-opacity="0" />
+                </radialGradient>
+                <linearGradient id="cheeseGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                  <stop offset="0%" stop-color="#fff3b0" />
+                  <stop offset="60%" stop-color="#ffca3a" />
+                  <stop offset="100%" stop-color="#e09f1f" />
+                </linearGradient>
+                <linearGradient id="crownGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#ffe66d" />
+                  <stop offset="50%" stop-color="#f7b801" />
+                  <stop offset="100%" stop-color="#b87d00" />
+                </linearGradient>
+                <filter id="softShadow" x="-10%" y="-10%" width="120%" height="120%">
+                  <feDropShadow dx="0" dy="6" stdDeviation="6" flood-color="#3d220e" flood-opacity="0.35" />
+                </filter>
+              </defs>
+
+              <!-- Capa 1: Base clásica de huevo y patata dorada -->
+              <g id="layer-base" filter="url(#softShadow)">
+                <ellipse cx="160" cy="168" rx="122" ry="110" fill="#a85d08" />
+                <ellipse cx="160" cy="160" rx="122" ry="108" fill="url(#eggBaseGrad)" />
+                <!-- Lascas de patata dorada -->
+                <ellipse cx="115" cy="128" rx="22" ry="13" transform="rotate(-18 115 128)" fill="#ffe699" opacity="0.75" />
+                <ellipse cx="195" cy="122" rx="24" ry="14" transform="rotate(22 195 122)" fill="#ffe699" opacity="0.7" />
+                <ellipse cx="155" cy="175" rx="26" ry="15" transform="rotate(-8 155 175)" fill="#ffe699" opacity="0.75" />
+                <ellipse cx="105" cy="185" rx="20" ry="12" transform="rotate(30 105 185)" fill="#ffe699" opacity="0.65" />
+                <ellipse cx="208" cy="182" rx="21" ry="13" transform="rotate(-25 208 182)" fill="#ffe699" opacity="0.7" />
+                <!-- Tostado artesanal -->
+                <ellipse cx="145" cy="115" rx="16" ry="8" fill="#b86b0b" opacity="0.35" />
+                <ellipse cx="185" cy="155" rx="18" ry="9" fill="#b86b0b" opacity="0.3" />
+                <ellipse cx="128" cy="208" rx="15" ry="7" fill="#b86b0b" opacity="0.3" />
+              </g>
+
+              <!-- Capa 2: Nivel 2 - Cebolla caramelizada y brillo jugoso -->
+              <g id="layer-onion" class="evo-layer hidden">
+                <path d="M98,145 Q118,132 132,148" stroke="#9e5a16" stroke-width="5" fill="none" stroke-linecap="round" opacity="0.8" />
+                <path d="M175,115 Q195,128 182,144" stroke="#8c4a0e" stroke-width="5" fill="none" stroke-linecap="round" opacity="0.8" />
+                <path d="M140,192 Q160,208 178,192" stroke="#9e5a16" stroke-width="5" fill="none" stroke-linecap="round" opacity="0.8" />
+                <path d="M115,172 Q128,162 136,178" stroke="#b56b1d" stroke-width="4.5" fill="none" stroke-linecap="round" opacity="0.8" />
+                <path d="M192,165 Q206,155 214,172" stroke="#8c4a0e" stroke-width="4.5" fill="none" stroke-linecap="round" opacity="0.8" />
+                <!-- Brillo jugoso -->
+                <ellipse cx="142" cy="136" rx="82" ry="58" fill="url(#juicyGlossGrad)" />
+              </g>
+
+              <!-- Capa 3: Nivel 3 - Queso Fundido -->
+              <g id="layer-cheese" class="evo-layer hidden">
+                <path d="M55,148 C65,122 105,104 160,104 C215,104 255,122 265,148 C272,166 264,195 256,196 C249,197 248,174 240,174 C232,174 232,208 223,209 C214,210 213,180 202,180 C191,180 189,218 179,218 C169,218 168,184 157,184 C146,184 144,214 134,214 C124,214 123,182 112,182 C101,182 99,205 90,204 C81,203 82,176 72,176 C63,176 62,192 55,190 C48,188 48,166 55,148 Z"
+                      fill="url(#cheeseGrad)" opacity="0.92" />
+                <!-- Burbujas de queso gratinado -->
+                <circle cx="135" cy="134" r="6" fill="#d98218" opacity="0.55" />
+                <circle cx="185" cy="142" r="7" fill="#d98218" opacity="0.5" />
+                <circle cx="162" cy="162" r="5" fill="#d98218" opacity="0.55" />
+                <circle cx="112" cy="158" r="4.5" fill="#d98218" opacity="0.45" />
+              </g>
+
+              <!-- Capa 4: Nivel 4 - Chorizo Ibérico y Corona Culinaria -->
+              <g id="layer-chorizo" class="evo-layer hidden">
+                <!-- Rodajas de chorizo ibérico -->
+                <g transform="translate(115, 132)">
+                  <circle r="15" fill="#9e1b14" stroke="#690d08" stroke-width="2" />
+                  <circle cx="-4" cy="-3" r="2.5" fill="#f7c59f" opacity="0.85" />
+                  <circle cx="5" cy="2" r="3" fill="#f7c59f" opacity="0.85" />
+                  <circle cx="-2" cy="6" r="2" fill="#f7c59f" opacity="0.85" />
+                </g>
+                <g transform="translate(195, 130)">
+                  <circle r="16" fill="#b02119" stroke="#690d08" stroke-width="2" />
+                  <circle cx="-5" cy="2" r="3" fill="#f7c59f" opacity="0.85" />
+                  <circle cx="4" cy="-4" r="2.5" fill="#f7c59f" opacity="0.85" />
+                  <circle cx="3" cy="5" r="2" fill="#f7c59f" opacity="0.85" />
+                </g>
+                <g transform="translate(158, 162)">
+                  <circle r="17" fill="#a31c15" stroke="#690d08" stroke-width="2" />
+                  <circle cx="-4" cy="-4" r="3" fill="#f7c59f" opacity="0.85" />
+                  <circle cx="5" cy="3" r="2.5" fill="#f7c59f" opacity="0.85" />
+                  <circle cx="-3" cy="5" r="2.5" fill="#f7c59f" opacity="0.85" />
+                </g>
+                <g transform="translate(108, 174)">
+                  <circle r="13" fill="#b02119" stroke="#690d08" stroke-width="2" />
+                  <circle cx="2" cy="-3" r="2.5" fill="#f7c59f" opacity="0.85" />
+                  <circle cx="-3" cy="3" r="2" fill="#f7c59f" opacity="0.85" />
+                </g>
+                <g transform="translate(206, 172)">
+                  <circle r="14" fill="#9e1b14" stroke="#690d08" stroke-width="2" />
+                  <circle cx="-3" cy="-2" r="2.5" fill="#f7c59f" opacity="0.85" />
+                  <circle cx="4" cy="4" r="2.5" fill="#f7c59f" opacity="0.85" />
+                </g>
+                <!-- Hoja de perejil fresco -->
+                <path d="M156,125 C148,112 164,106 162,123 C174,114 176,128 162,128 Z" fill="#3e7c2b" />
+
+                <!-- Corona Culinaria Suprema -->
+                <g transform="translate(160, 56)">
+                  <path d="M-38,26 L-44,-4 L-18,12 L0,-14 L18,12 L44,-4 L38,26 Z"
+                        fill="url(#crownGrad)" stroke="#7a4e00" stroke-width="2.5" stroke-linejoin="round" />
+                  <circle cx="-44" cy="-6" r="4.5" fill="#ffd15c" stroke="#7a4e00" stroke-width="1.5" />
+                  <circle cx="0" cy="-16" r="5.5" fill="#d62828" stroke="#7a4e00" stroke-width="1.5" />
+                  <circle cx="44" cy="-6" r="4.5" fill="#ffd15c" stroke="#7a4e00" stroke-width="1.5" />
+                  <rect x="-38" y="22" width="76" height="7" rx="3" fill="#d99b00" stroke="#7a4e00" stroke-width="2" />
+                </g>
+              </g>
+            </svg>
+          </div>
+        </button>
+
+        <!-- Capa de partículas y números flotantes -->
+        <div id="fx-layer" class="fx-layer" aria-hidden="true"></div>
+      </div>
+
+      <!-- Barra inferior de estadísticas y autoguardado -->
+      <div class="kitchen-footer">
+        <span>Total histórico: <strong id="total-earned-display">0</strong></span>
+        <span>Clics totales: <strong id="total-clicks-display">0</strong></span>
+        <span id="autosave-status" class="autosave-badge">Autoguardado listo</span>
+      </div>
+    </section>
+
+    <!-- Columna Derecha: Tienda de Edificios, Mejoras y Logros -->
+    <aside class="tavern-panel" aria-label="Tienda y progreso">
+      <nav class="panel-tabs" role="tablist">
+        <button class="tab-btn active" role="tab" aria-selected="true" data-tab="buildings">
+          🏠 Edificios
+        </button>
+        <button class="tab-btn" role="tab" aria-selected="false" data-tab="upgrades">
+          ✨ Mejoras <span id="upgrades-badge" class="tab-badge">0</span>
+        </button>
+        <button class="tab-btn" role="tab" aria-selected="false" data-tab="achievements">
+          🏆 Logros <span id="achievements-badge" class="tab-badge">0/10</span>
+        </button>
+      </nav>
+
+      <!-- Pestaña 1: Edificios de producción automática (TPS) -->
+      <div id="tab-buildings" class="tab-content active" role="tabpanel">
+        <div class="panel-intro">
+          <h3>Producción Automática</h3>
+          <p>Amplía tu cocina para hornear tortillas cada segundo.</p>
+        </div>
+        <div id="buildings-list" class="shop-list"></div>
+      </div>
+
+      <!-- Pestaña 2: Mejoras únicas e ingredientes especiales -->
+      <div id="tab-upgrades" class="tab-content" role="tabpanel">
+        <div class="panel-intro">
+          <h3>Ingredientes y Utensilios</h3>
+          <p>Mejoras únicas que multiplican tus clics y recetas.</p>
+        </div>
+        <div id="upgrades-list" class="shop-list"></div>
+      </div>
+
+      <!-- Pestaña 3: Logros desbloqueables -->
+      <div id="tab-achievements" class="tab-content" role="tabpanel">
+        <div class="panel-intro">
+          <h3>Libro de Logros</h3>
+          <p>Completa hitos culinarios de la taberna.</p>
+        </div>
+        <div id="achievements-list" class="achievements-list"></div>
+      </div>
+    </aside>
+  </main>
+
+  <!-- Capa para eventos aleatorios (Pincho Dorado / Tapa Gratis) -->
+  <div id="golden-event-layer" class="golden-event-layer"></div>
+
+  <!-- Contenedor de notificaciones Toast -->
+  <div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+  <!-- Modal para Exportar / Importar partida -->
+  <div id="io-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 id="modal-title">Exportar Partida</h3>
+        <button id="modal-close" class="modal-close" type="button" aria-label="Cerrar">✕</button>
+      </div>
+      <p id="modal-desc" class="modal-desc">Copia este código para guardar una copia de seguridad de tu partida:</p>
+      <textarea id="modal-textarea" class="modal-textarea" rows="5" placeholder="Pega aquí tu código de partida..."></textarea>
+      <div class="modal-actions">
+        <button id="modal-action-btn" class="btn-primary" type="button">Copiar al portapapeles</button>
+        <button id="modal-cancel-btn" class="btn-control" type="button">Cerrar</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
