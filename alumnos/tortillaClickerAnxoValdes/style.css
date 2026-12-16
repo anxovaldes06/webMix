@@ -1,0 +1,989 @@
+/* =========================================================
+   VARIABLES Y ESTÉTICA DE TABERNA / COCINA ESPAÑOLA MODERNA
+   ========================================================= */
+:root {
+  --wood-darkest: #23140c;
+  --wood-dark: #331e13;
+  --wood-mid: #4a2c1c;
+  --wood-border: #6b422a;
+
+  --cream-bg: #fbf6ec;
+  --cream-card: #fffdf8;
+  --parchment: #f3e6cf;
+  --parchment-dark: #e5d2b0;
+
+  --terracotta: #c84b31;
+  --terracotta-hover: #a93922;
+  --terracotta-light: #fae6e1;
+
+  --yolk-gold: #f4b41a;
+  --yolk-deep: #d98a0c;
+  --yolk-soft: #fff3d1;
+
+  --olive: #567233;
+  --olive-light: #e9f2de;
+
+  --ink-main: #2b1b12;
+  --ink-muted: #6e5544;
+  --shadow-warm: 0 10px 26px rgba(43, 27, 18, 0.14);
+  --radius-lg: 18px;
+  --radius-md: 12px;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+  background-color: var(--cream-bg);
+  background-image:
+    radial-gradient(circle at 15% 20%, rgba(244, 180, 26, 0.09) 0%, transparent 45%),
+    radial-gradient(circle at 85% 80%, rgba(200, 75, 49, 0.08) 0%, transparent 45%);
+  color: var(--ink-main);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  user-select: none;
+}
+
+/* =========================================================
+   CABECERA DE MADERA OSCURA
+   ========================================================= */
+.tavern-header {
+  background: linear-gradient(135deg, var(--wood-darkest) 0%, var(--wood-dark) 100%);
+  color: var(--cream-bg);
+  padding: 0.9rem 1.5rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  border-bottom: 4px solid var(--terracotta);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.25);
+  position: relative;
+  z-index: 20;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.brand-icon {
+  font-size: 2rem;
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.4));
+}
+
+.brand h1 {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1.45rem;
+  letter-spacing: 0.3px;
+  color: #ffe29a;
+}
+
+.subtitle {
+  font-size: 0.8rem;
+  color: #d7bfa6;
+  text-transform: uppercase;
+  letter-spacing: 1.2px;
+}
+
+.header-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.btn-control {
+  background: var(--wood-mid);
+  color: var(--cream-bg);
+  border: 1px solid var(--wood-border);
+  border-radius: 8px;
+  padding: 0.45rem 0.8rem;
+  font-size: 0.84rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.12s ease, background 0.15s ease;
+}
+
+.btn-control:hover {
+  background: #5e3824;
+  transform: translateY(-1px);
+}
+
+.btn-control:active {
+  transform: translateY(0);
+}
+
+.btn-danger {
+  background: #6b2419;
+  border-color: #963425;
+}
+
+.btn-danger:hover {
+  background: #8a2c1e;
+}
+
+/* =========================================================
+   LAYOUT PRINCIPAL (2 COLUMNAS EN ESCRITORIO)
+   ========================================================= */
+.game-layout {
+  flex: 1;
+  max-width: 1320px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 1.25rem;
+  display: grid;
+  grid-template-columns: 1.15fr 0.95fr;
+  gap: 1.5rem;
+  align-items: start;
+}
+
+/* =========================================================
+   COLUMNA IZQUIERDA: COCINA Y TORTILLA INTERACTIVA
+   ========================================================= */
+.kitchen-stage {
+  background: var(--cream-card);
+  border: 2px solid var(--parchment-dark);
+  border-radius: var(--radius-lg);
+  padding: 1.35rem;
+  box-shadow: var(--shadow-warm);
+  display: flex;
+  flex-direction: column;
+  gap: 1.15rem;
+  position: relative;
+}
+
+/* Banner de Frenesí x5 */
+.frenzy-banner {
+  background: linear-gradient(90deg, #b82914, #e86f1c, #b82914);
+  color: #fff;
+  border-radius: var(--radius-md);
+  padding: 0.65rem 1rem;
+  text-align: center;
+  font-weight: 700;
+  box-shadow: 0 4px 14px rgba(200, 75, 49, 0.45);
+  animation: pulseGlow 1s infinite alternate;
+}
+
+.frenzy-banner.hidden {
+  display: none;
+}
+
+.frenzy-bar-track {
+  height: 6px;
+  background: rgba(0, 0, 0, 0.25);
+  border-radius: 99px;
+  margin-top: 0.4rem;
+  overflow: hidden;
+}
+
+.frenzy-bar-fill {
+  height: 100%;
+  width: 100%;
+  background: #ffe066;
+  transition: width 0.1s linear;
+}
+
+/* Marcadores */
+.stats-card {
+  background: linear-gradient(180deg, var(--parchment) 0%, #ebd9b9 100%);
+  border: 1px solid var(--parchment-dark);
+  border-radius: var(--radius-md);
+  padding: 1rem 1.2rem;
+  text-align: center;
+}
+
+.counter-label {
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--ink-muted);
+  font-weight: 700;
+}
+
+.main-counter {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(2.2rem, 4vw, 3.2rem);
+  font-weight: 800;
+  color: var(--terracotta);
+  line-height: 1.1;
+  margin: 0.2rem 0 0.75rem;
+  font-variant-numeric: tabular-nums;
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.8);
+}
+
+.sub-counters {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.6rem;
+  border-top: 1px solid rgba(110, 85, 68, 0.2);
+  padding-top: 0.75rem;
+}
+
+.sub-stat {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+
+.sub-label {
+  font-size: 0.75rem;
+  color: var(--ink-muted);
+  font-weight: 600;
+}
+
+.sub-value {
+  font-size: 1.1rem;
+  color: var(--ink-main);
+  font-variant-numeric: tabular-nums;
+}
+
+.badge-mult {
+  color: var(--olive);
+}
+
+/* Tarjeta de Evolución */
+.evolution-card {
+  background: var(--yolk-soft);
+  border: 1px solid #ecc978;
+  border-radius: var(--radius-md);
+  padding: 0.9rem 1.1rem;
+}
+
+.evolution-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.evo-badge {
+  display: inline-block;
+  background: var(--terracotta);
+  color: #fff;
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  padding: 0.2rem 0.55rem;
+  border-radius: 99px;
+  margin-bottom: 0.25rem;
+}
+
+.evo-title {
+  font-family: Georgia, serif;
+  font-size: 1.12rem;
+  color: var(--ink-main);
+}
+
+.evo-mult-tag {
+  background: var(--olive-light);
+  color: var(--olive);
+  border: 1px solid #bfd4a5;
+  font-weight: 700;
+  font-size: 0.82rem;
+  padding: 0.25rem 0.65rem;
+  border-radius: 99px;
+}
+
+.evo-desc {
+  font-size: 0.86rem;
+  color: var(--ink-muted);
+  margin: 0.35rem 0 0.65rem;
+}
+
+.progress-track {
+  height: 11px;
+  background: #e7d4a8;
+  border-radius: 99px;
+  overflow: hidden;
+  box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.15);
+}
+
+.progress-fill {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, var(--yolk-gold), var(--terracotta));
+  border-radius: 99px;
+  transition: width 0.25s ease;
+}
+
+.progress-text {
+  font-size: 0.78rem;
+  color: var(--ink-muted);
+  margin-top: 0.35rem;
+  text-align: right;
+  font-weight: 600;
+}
+
+/* Arena de la Tortilla Interactiva */
+.tortilla-arena {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 310px;
+  background:
+    radial-gradient(circle, rgba(244, 180, 26, 0.16) 0%, rgba(243, 230, 207, 0.35) 70%);
+  border-radius: var(--radius-md);
+  border: 1px dashed var(--parchment-dark);
+  overflow: hidden;
+}
+
+/* Vapor aromático (Nivel 2+) */
+.aroma-steam {
+  position: absolute;
+  top: 18px;
+  display: flex;
+  gap: 28px;
+  pointer-events: none;
+  z-index: 4;
+}
+
+.aroma-steam.hidden {
+  display: none;
+}
+
+.aroma-steam span {
+  width: 10px;
+  height: 44px;
+  background: rgba(255, 255, 255, 0.65);
+  border-radius: 50%;
+  filter: blur(5px);
+  animation: steamRise 2.6s infinite ease-in-out;
+}
+
+.aroma-steam span:nth-child(2) {
+  animation-delay: 0.8s;
+  height: 54px;
+}
+
+.aroma-steam span:nth-child(3) {
+  animation-delay: 1.5s;
+}
+
+.tortilla-btn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  position: relative;
+  z-index: 3;
+  padding: 0.5rem;
+  outline: none;
+  transition: transform 0.12s cubic-bezier(0.22, 1, 0.36, 1);
+  -webkit-tap-highlight-color: transparent;
+}
+
+.tortilla-btn:hover {
+  transform: scale(1.03);
+}
+
+.tortilla-btn.clicked {
+  animation: tortillaBounce 0.24s cubic-bezier(0.28, 0.84, 0.42, 1);
+}
+
+.ceramic-plate {
+  width: 265px;
+  height: 265px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #ffffff 0%, #f4efe6 72%, #d9cfc1 100%);
+  border: 6px solid #e6dccb;
+  box-shadow:
+    0 14px 28px rgba(43, 27, 18, 0.22),
+    inset 0 2px 8px rgba(255, 255, 255, 0.9);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+.ceramic-plate::after {
+  content: "";
+  position: absolute;
+  inset: 14px;
+  border-radius: 50%;
+  border: 2px solid rgba(200, 75, 49, 0.22);
+  pointer-events: none;
+}
+
+.tortilla-svg {
+  width: 235px;
+  height: 235px;
+  overflow: visible;
+}
+
+.evo-layer.hidden {
+  display: none;
+}
+
+/* Capa de efectos visuales (números flotantes y partículas) */
+.fx-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 10;
+  overflow: hidden;
+}
+
+.floating-number {
+  position: absolute;
+  font-family: Georgia, serif;
+  font-weight: 800;
+  font-size: 1.35rem;
+  color: var(--terracotta);
+  text-shadow: 0 2px 0 #fff, 0 0 8px rgba(255, 215, 102, 0.9);
+  transform: translate(-50%, -50%);
+  animation: floatUpFade 0.95s ease-out forwards;
+  white-space: nowrap;
+}
+
+.particle {
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+  animation: particleBurst 0.75s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.kitchen-footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.82rem;
+  color: var(--ink-muted);
+  padding-top: 0.3rem;
+}
+
+.autosave-badge {
+  background: var(--parchment);
+  padding: 0.22rem 0.6rem;
+  border-radius: 99px;
+  font-weight: 600;
+}
+
+/* =========================================================
+   COLUMNA DERECHA: TIENDA, MEJORAS Y LOGROS
+   ========================================================= */
+.tavern-panel {
+  background: var(--cream-card);
+  border: 2px solid var(--parchment-dark);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-warm);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  max-height: calc(100vh - 105px);
+}
+
+.panel-tabs {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  background: var(--wood-dark);
+  border-bottom: 3px solid var(--terracotta);
+}
+
+.tab-btn {
+  background: transparent;
+  border: none;
+  color: #dfc9b2;
+  padding: 0.9rem 0.5rem;
+  font-size: 0.9rem;
+  font-weight: 700;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.tab-btn:hover {
+  background: rgba(255, 255, 255, 0.06);
+  color: #fff;
+}
+
+.tab-btn.active {
+  background: var(--cream-card);
+  color: var(--terracotta);
+}
+
+.tab-badge {
+  background: var(--terracotta);
+  color: #fff;
+  font-size: 0.72rem;
+  padding: 0.1rem 0.45rem;
+  border-radius: 99px;
+}
+
+.tab-content {
+  display: none;
+  padding: 1.1rem;
+  overflow-y: auto;
+  flex: 1;
+}
+
+.tab-content.active {
+  display: block;
+}
+
+.panel-intro {
+  margin-bottom: 0.9rem;
+  padding-bottom: 0.65rem;
+  border-bottom: 1px solid var(--parchment-dark);
+}
+
+.panel-intro h3 {
+  font-family: Georgia, serif;
+  font-size: 1.15rem;
+  color: var(--ink-main);
+}
+
+.panel-intro p {
+  font-size: 0.84rem;
+  color: var(--ink-muted);
+}
+
+.shop-list,
+.achievements-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+/* Tarjeta de Edificio / Mejora */
+.shop-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.85rem;
+  background: var(--cream-bg);
+  border: 1.5px solid var(--parchment-dark);
+  border-radius: var(--radius-md);
+  padding: 0.8rem 0.95rem;
+  transition: border-color 0.15s ease, transform 0.12s ease, opacity 0.15s ease;
+}
+
+.shop-item.affordable {
+  border-color: var(--yolk-deep);
+  background: #fffcf2;
+}
+
+.shop-item.affordable:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 5px 14px rgba(43, 27, 18, 0.08);
+}
+
+.shop-item.locked {
+  opacity: 0.72;
+}
+
+.shop-item.purchased {
+  background: var(--olive-light);
+  border-color: #b7cf9b;
+}
+
+.item-left {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  flex: 1;
+  min-width: 0;
+}
+
+.item-icon {
+  font-size: 1.85rem;
+  width: 46px;
+  height: 46px;
+  border-radius: 10px;
+  background: var(--parchment);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.item-info {
+  min-width: 0;
+}
+
+.item-title-row {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  flex-wrap: wrap;
+}
+
+.item-name {
+  font-weight: 700;
+  font-size: 0.96rem;
+  color: var(--ink-main);
+}
+
+.item-count {
+  background: var(--wood-dark);
+  color: #ffe29a;
+  font-size: 0.75rem;
+  font-weight: 700;
+  padding: 0.1rem 0.5rem;
+  border-radius: 99px;
+}
+
+.item-desc {
+  font-size: 0.8rem;
+  color: var(--ink-muted);
+  margin-top: 0.18rem;
+}
+
+.item-production {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--olive);
+  margin-top: 0.2rem;
+}
+
+.btn-buy {
+  background: var(--terracotta);
+  color: #fff;
+  border: none;
+  border-radius: 10px;
+  padding: 0.55rem 0.85rem;
+  font-weight: 700;
+  font-size: 0.85rem;
+  cursor: pointer;
+  min-width: 102px;
+  text-align: center;
+  transition: background 0.15s ease, transform 0.1s ease;
+  flex-shrink: 0;
+}
+
+.btn-buy:hover:not(:disabled) {
+  background: var(--terracotta-hover);
+  transform: scale(1.03);
+}
+
+.btn-buy:disabled {
+  background: #c5b49e;
+  color: #fffdf9;
+  cursor: not-allowed;
+}
+
+.btn-buy.owned-tag {
+  background: var(--olive);
+  cursor: default;
+}
+
+/* Tarjeta de Logro */
+.achievement-item {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  padding: 0.75rem 0.9rem;
+  border-radius: var(--radius-md);
+  border: 1.5px solid var(--parchment-dark);
+  background: var(--parchment);
+  opacity: 0.65;
+}
+
+.achievement-item.unlocked {
+  background: var(--yolk-soft);
+  border-color: var(--yolk-gold);
+  opacity: 1;
+}
+
+.ach-icon {
+  font-size: 1.65rem;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.75);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.ach-title {
+  font-weight: 700;
+  font-size: 0.92rem;
+  color: var(--ink-main);
+}
+
+.ach-desc {
+  font-size: 0.8rem;
+  color: var(--ink-muted);
+}
+
+/* =========================================================
+   EVENTO ALEATORIO: PINCHO DORADO / TAPA GRATIS
+   ========================================================= */
+.golden-event-layer {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 50;
+}
+
+.golden-pincho {
+  position: fixed;
+  pointer-events: auto;
+  background: radial-gradient(circle at 30% 30%, #fff6cc 0%, #ffca28 55%, #e68a00 100%);
+  border: 3px solid #fff;
+  border-radius: 99px;
+  padding: 0.6rem 1.05rem;
+  box-shadow: 0 0 24px rgba(255, 193, 7, 0.95), 0 8px 18px rgba(0, 0, 0, 0.3);
+  color: #3d1f00;
+  font-weight: 800;
+  font-size: 0.95rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  animation: goldenFloat 1.4s ease-in-out infinite alternate;
+  transition: transform 0.15s ease;
+}
+
+.golden-pincho:hover {
+  transform: scale(1.1);
+}
+
+/* =========================================================
+   NOTIFICACIONES TOAST Y MODAL
+   ========================================================= */
+.toast-container {
+  position: fixed;
+  bottom: 1.2rem;
+  right: 1.2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  z-index: 60;
+  max-width: 340px;
+}
+
+.toast {
+  background: var(--wood-darkest);
+  color: var(--cream-bg);
+  border-left: 5px solid var(--yolk-gold);
+  border-radius: 10px;
+  padding: 0.8rem 1rem;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.32);
+  animation: toastSlideIn 0.3s ease-out forwards;
+}
+
+.toast-title {
+  font-weight: 700;
+  font-size: 0.92rem;
+  color: #ffd15c;
+  margin-bottom: 0.15rem;
+}
+
+.toast-body {
+  font-size: 0.82rem;
+  color: #f0e3d3;
+}
+
+/* Modal Exportar / Importar */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(25, 14, 8, 0.65);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  z-index: 70;
+}
+
+.modal-backdrop.hidden {
+  display: none;
+}
+
+.modal-card {
+  background: var(--cream-card);
+  border: 2px solid var(--wood-border);
+  border-radius: var(--radius-lg);
+  max-width: 480px;
+  width: 100%;
+  padding: 1.35rem;
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
+}
+
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.6rem;
+}
+
+.modal-header h3 {
+  font-family: Georgia, serif;
+  font-size: 1.2rem;
+}
+
+.modal-close {
+  background: none;
+  border: none;
+  font-size: 1.2rem;
+  cursor: pointer;
+  color: var(--ink-muted);
+}
+
+.modal-desc {
+  font-size: 0.88rem;
+  color: var(--ink-muted);
+  margin-bottom: 0.75rem;
+}
+
+.modal-textarea {
+  width: 100%;
+  border: 1.5px solid var(--parchment-dark);
+  border-radius: 10px;
+  padding: 0.65rem;
+  font-family: monospace;
+  font-size: 0.8rem;
+  background: var(--cream-bg);
+  color: var(--ink-main);
+  resize: vertical;
+  margin-bottom: 0.9rem;
+}
+
+.modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.6rem;
+}
+
+.btn-primary {
+  background: var(--terracotta);
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  padding: 0.55rem 1rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.btn-primary:hover {
+  background: var(--terracotta-hover);
+}
+
+/* =========================================================
+   ANIMACIONES KEYFRAMES
+   ========================================================= */
+@keyframes tortillaBounce {
+  0% { transform: scale(1); }
+  30% { transform: scale(0.91, 1.05); }
+  65% { transform: scale(1.06, 0.96); }
+  100% { transform: scale(1); }
+}
+
+@keyframes floatUpFade {
+  0% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(0.9);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -135px) scale(1.15);
+  }
+}
+
+@keyframes particleBurst {
+  0% {
+    opacity: 1;
+    transform: translate(0, 0) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(var(--dx), var(--dy)) scale(0.3);
+  }
+}
+
+@keyframes steamRise {
+  0% {
+    opacity: 0;
+    transform: translateY(15px) scaleX(0.8);
+  }
+  50% {
+    opacity: 0.65;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-35px) scaleX(1.3);
+  }
+}
+
+@keyframes goldenFloat {
+  0% { transform: translateY(0) rotate(-2deg); }
+  100% { transform: translateY(-10px) rotate(2deg); }
+}
+
+@keyframes toastSlideIn {
+  from {
+    opacity: 0;
+    transform: translateX(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes pulseGlow {
+  from { box-shadow: 0 0 10px rgba(232, 111, 28, 0.5); }
+  to { box-shadow: 0 0 22px rgba(255, 209, 92, 0.95); }
+}
+
+/* =========================================================
+   DISEÑO RESPONSIVE (TABLET Y MÓVIL)
+   ========================================================= */
+@media (max-width: 920px) {
+  .game-layout {
+    grid-template-columns: 1fr;
+    padding: 0.9rem;
+  }
+
+  .tavern-panel {
+    max-height: none;
+  }
+
+  .ceramic-plate {
+    width: 225px;
+    height: 225px;
+  }
+
+  .tortilla-svg {
+    width: 198px;
+    height: 198px;
+  }
+}
+
+@media (max-width: 480px) {
+  .tavern-header {
+    padding: 0.8rem 1rem;
+  }
+
+  .brand h1 {
+    font-size: 1.2rem;
+  }
+
+  .sub-counters {
+    grid-template-columns: 1fr;
+    gap: 0.4rem;
+  }
+
+  .shop-item {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .btn-buy {
+    width: 100%;
+  }
+}
